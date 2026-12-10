@@ -377,7 +377,7 @@ function drawRows(rows) {
   const tb = $('#rows'); tb.replaceChildren();
   if (!rows.length) return emptyRow(tb, 8, '선택한 조건에 맞는 공고가 없습니다.');
   const soon = addDays(today(), 3) + ' 99';
-  rows.slice().sort((a, b) => (isOpen(b) - isOpen(a)) || (isOpen(a) ? String(a.closeAt).localeCompare(String(b.closeAt)) : String(b.closeAt).localeCompare(String(a.closeAt)))).forEach((r) => {
+  rows.slice().sort((a, b) => String(b.briefDate).localeCompare(String(a.briefDate)) || (isOpen(b) - isOpen(a)) || (isOpen(a) ? String(a.closeAt).localeCompare(String(b.closeAt)) : String(b.closeAt).localeCompare(String(a.closeAt)))).forEach((r) => {
     const open = isOpen(r), close = r.closeAt ? md(r.closeAt) + ' ' + String(r.closeAt).slice(11, 16) + (open ? '' : ' 마감') : '—';
     const t = linkTd(r.title, r.url, 't', r._id || r.bidNo); if (r.reason) t.append(el('div', { class: 'why', text: r.reason }));
     tb.append(el('tr', { class: open ? '' : 'closed' },
